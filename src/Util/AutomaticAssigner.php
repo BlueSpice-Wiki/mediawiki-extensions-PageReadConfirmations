@@ -40,21 +40,47 @@ readonly class AutomaticAssigner {
 			);
 		}
 
-		$audienceUsers = $this->getAudienceUsers( $data );
-		$audienceGroups = $this->getAudienceGroups( $data );
 		$assignments = [];
-		foreach ( $audienceUsers as $user ) {
-			$assignments[] = [
-				'type' => 'user',
-				'key' => $user->getName(),
-			];
+
+		$audience = $this->getAudience( $data );
+		if ( !empty( $audience ) ) {
+			foreach ( $audience as $audienceItem ) {
+				$bits = explode( ':', $audienceItem );
+				if ( count( $bits ) === 2 ) {
+					if ( $bits[0] === 'user' ) {
+						$user = $this->userFactory->newFromName( $bits[1] );
+						if ( $user && $user->isRegistered() ) {
+							$assignments[] = [
+								'type' => 'user',
+								'key' => $bits[1],
+							];
+						}
+					} elseif ( $bits[0] === 'group' && !empty( trim( $bits[1] ) ) ) {
+						$assignments[] = [
+							'type' => 'group',
+							'key' => trim( $bits[1] ),
+						];
+					}
+				}
+			}
+		} else {
+			$audienceUsers = $this->getAudienceUsers( $data );
+			$audienceGroups = $this->getAudienceGroups( $data );
+			$assignments = [];
+			foreach ( $audienceUsers as $user ) {
+				$assignments[] = [
+					'type' => 'user',
+					'key' => $user->getName(),
+				];
+			}
+			foreach ( $audienceGroups as $group ) {
+				$assignments[] = [
+					'type' => 'group',
+					'key' => $group,
+				];
+			}
 		}
-		foreach ( $audienceGroups as $group ) {
-			$assignments[] = [
-				'type' => 'group',
-				'key' => $group,
-			];
-		}
+
 		if ( !empty( $assignments ) ) {
 			$this->confirmationManager->storeAssignments(
 				$title,
@@ -98,6 +124,17 @@ readonly class AutomaticAssigner {
 	 */
 	private function getAudienceGroups( array $data ): array {
 		$audience = explode( ',', $data['audience_groups'] ?? '' );
+		return array_filter( array_map( 'trim', $audience ) );
+	}
+
+	/**
+	 * Get raw assignment objects, if specified
+	 * @param array $data
+	 * @return array
+	 */
+	private function getAudience( array $data ): array {
+		$audience = $data['audience'] ?? '';
+		$audience = explode( ',', $audience );
 		return array_filter( array_map( 'trim', $audience ) );
 	}
 
