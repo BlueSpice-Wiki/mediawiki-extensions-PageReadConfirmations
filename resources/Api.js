@@ -9,10 +9,6 @@ ext.pageReadConfirmations.api = {
 	confirmRead: async ( revision ) => ext.pageReadConfirmations.api._ajax( '/confirm', {
 		revisionId: revision
 	}, 'POST' ),
-	removeConfirmation: async ( page, user ) => ext.pageReadConfirmations.api._ajax( '/remove_confirmation', {
-		page: page,
-		user: user
-	}, 'POST' ),
 	getRequestInfo: async ( pageId, revision ) => ext.pageReadConfirmations.api._ajax( '/request_info/' + pageId, {
 		revision: revision
 	}, 'GET' ),
@@ -22,7 +18,6 @@ ext.pageReadConfirmations.api = {
 	remindUsers: async ( page ) => ext.pageReadConfirmations.api._ajax( '/remind', {
 		page: page
 	}, 'POST' ),
-	requestConfirmation: async ( pageId ) => ext.pageReadConfirmations.api._ajax( '/request/' + pageId, {}, 'POST' ),
 	_ajax: async ( path, params, method ) => {
 		const base = mw.util.wikiScript( 'rest' ) + '/page_read_confirmations';
 		let url = base + path;
