@@ -11,6 +11,15 @@
 				}
 			},
 			{
+				"name": "prc_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
 				"name": "prc_page",
 				"type": "integer",
 				"options": {
@@ -42,7 +51,13 @@
 				}
 			}
 		],
-		"indexes": [],
+		"indexes": [
+			{
+				"name": "prc_actor",
+				"columns": [ "prc_actor", "prc_rev", "prc_wiki_id" ],
+				"unique": false
+			}
+		],
 		"pk": [ "prc_user", "prc_rev", "prc_wiki_id" ]
 	}
 ]

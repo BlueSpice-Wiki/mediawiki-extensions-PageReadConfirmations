@@ -11,7 +11,8 @@ use MediaWiki\MediaWikiServices;
 return [
 	'PageReadConfirmations.ConfirmationStore' => static function ( MediaWikiServices $services ) {
 		return new ReadConfirmationStore(
-			$services->getDBLoadBalancer()
+			$services->getDBLoadBalancer(),
+			$services->getActorNormalization()
 		);
 	},
 	'PageReadConfirmations.AssignmentStore' => static function ( MediaWikiServices $services ) {

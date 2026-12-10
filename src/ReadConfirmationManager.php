@@ -100,7 +100,7 @@ class ReadConfirmationManager {
 		$confirmations = [];
 		foreach ( $rows as $row ) {
 			$confirmations[] = new ReadConfirmationEntity(
-				assignee: $this->userFactory->newFromId( $row->prc_user ),
+				assignee: $this->userFactory->newFromAnyId( $row->actor_user, $row->actor_name, $row->prc_actor ),
 				revision: $revision,
 				wikiId: $row->prc_wiki_id,
 				readAt: $row->prc_read_at ? DateTime::createFromFormat( 'YmdHis', wfTimestamp( TS_MW, $row->prc_read_at ) ) : null
@@ -430,11 +430,11 @@ class ReadConfirmationManager {
 		$confirmations = [];
 		$users = [];
 		foreach ( $res as $row ) {
-			if ( isset( $users[$row->prc_user] ) ) {
+			if ( isset( $users[$row->prc_actor] ) ) {
 				continue;
 			}
-			$user = $this->userFactory->newFromId( $row->prc_user );
-			$users[$row->prc_user] = $user;
+			$user = $this->userFactory->newFromAnyId( $row->actor_user, $row->actor_name, $row->prc_actor );
+			$users[$row->prc_actor] = $user;
 			$confirmations[] = new ReadConfirmationEntity(
 				assignee: $user,
 				revision: $this->revisionLookup->getRevisionById( $row->prc_rev ),

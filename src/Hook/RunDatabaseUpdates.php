@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\PageReadConfirmations\Hook;
 
 use MediaWiki\Installer\Hook\LoadExtensionSchemaUpdatesHook;
+use PopulatePageReadConfirmationsActor;
 
 class RunDatabaseUpdates implements LoadExtensionSchemaUpdatesHook {
 
@@ -27,5 +28,12 @@ class RunDatabaseUpdates implements LoadExtensionSchemaUpdatesHook {
 			'page_read_confirmations_requests',
 			"$base/$dbType/page_read_confirmations_requests.sql"
 		);
+
+		$updater->addExtensionField(
+			'page_read_confirmations',
+			'prc_actor',
+			"$base/$dbType/page_read_confirmations_actor_patch.sql"
+		);
+		$updater->addPostDatabaseUpdateMaintenance( PopulatePageReadConfirmationsActor::class );
 	}
 }

@@ -6,7 +6,10 @@ CREATE TABLE /*_*/page_read_confirmations (
   prc_user INTEGER UNSIGNED NOT NULL,
   prc_rev INTEGER UNSIGNED NOT NULL,
   prc_wiki_id VARCHAR(255) NOT NULL,
+  prc_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   prc_page INTEGER UNSIGNED NOT NULL,
   prc_read_at BLOB DEFAULT NULL,
   PRIMARY KEY(prc_user, prc_rev, prc_wiki_id)
 );
+
+CREATE INDEX prc_actor ON /*_*/page_read_confirmations (prc_actor, prc_rev, prc_wiki_id);
