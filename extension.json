@@ -306,12 +306,6 @@
 			"services": [ "PageReadConfirmations.Manager", "RevisionLookup" ]
 		},
 		{
-			"path": "/page_read_confirmations/remove_confirmation",
-			"method": "POST",
-			"class": "MediaWiki\\Extension\\PageReadConfirmations\\Rest\\RemoveConfirmationHandler",
-			"services": [ "PageReadConfirmations.Manager", "TitleFactory", "UserFactory" ]
-		},
-		{
 			"path": "/page_read_confirmations/request_info/{page}",
 			"class": "MediaWiki\\Extension\\PageReadConfirmations\\Rest\\GetRequestInfoHandler",
 			"services": [ "PageReadConfirmations.Manager", "TitleFactory", "PermissionManager" ]
@@ -327,12 +321,6 @@
 			"method": "POST",
 			"class": "MediaWiki\\Extension\\PageReadConfirmations\\Rest\\ReminderHandler",
 			"services": [ "PageReadConfirmations.Manager", "TitleFactory" ]
-		},
-		{
-			"path": "/page_read_confirmations/request/{page}",
-			"method": "POST",
-			"class": "MediaWiki\\Extension\\PageReadConfirmations\\Rest\\RequestConfirmationHandler",
-			"services": [ "RevisionLookup", "PageReadConfirmations.Manager", "TitleFactory" ]
 		},
 		{
 			"path": "/page_read_confirmations/{page}",

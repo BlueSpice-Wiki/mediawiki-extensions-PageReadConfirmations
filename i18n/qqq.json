@@ -41,7 +41,6 @@
 	"page-read-confirmations-no-revision-found-for-page": "Error message returned by the API when no revision can be found for the given page.",
 	"page-read-confirmations-invalid-revision-id": "Error message returned by the API when the provided revision ID is invalid.",
 	"page-read-confirmations-invalid-page": "Error message returned by the API when the provided page is invalid.",
-	"page-read-confirmations-invalid-user": "Error message returned by the API when the provided user is invalid.",
 	"page-read-confirmations-registered-users-only": "Error message returned by the API when an anonymous user tries to confirm reading.",
 	"page-read-confirmations-user-not-assigned": "Error message returned by the API when the user is not assigned to read the page.",
 	"page-read-confirmations-user-not-requested": "Error message returned by the API when the user has not been requested to read the specific revision.",

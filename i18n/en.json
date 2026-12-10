@@ -41,7 +41,6 @@
 	"page-read-confirmations-no-revision-found-for-page": "No revision found for page",
 	"page-read-confirmations-invalid-revision-id": "Invalid revision ID",
 	"page-read-confirmations-invalid-page": "Invalid page",
-	"page-read-confirmations-invalid-user": "Invalid user",
 	"page-read-confirmations-registered-users-only": "Only registered users can confirm reading revisions",
 	"page-read-confirmations-user-not-assigned": "User is not assigned to read this page",
 	"page-read-confirmations-user-not-requested": "User is not requested to read this revision",
