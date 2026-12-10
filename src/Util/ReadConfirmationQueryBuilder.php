@@ -4,6 +4,7 @@ namespace MediaWiki\Extension\PageReadConfirmations\Util;
 
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Revision\RevisionRecord;
+use MediaWiki\User\ActorNormalization;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\WikiMap\WikiMap;
 use stdClass;
@@ -21,9 +22,11 @@ class ReadConfirmationQueryBuilder {
 
 	/**
 	 * @param ILoadBalancer $loadBalancer
+	 * @param ActorNormalization $actorNormalization
 	 */
 	public function __construct(
-		private readonly ILoadBalancer $loadBalancer
+		private readonly ILoadBalancer $loadBalancer,
+		private readonly ActorNormalization $actorNormalization
 	) {
 	}
 
@@ -41,7 +44,11 @@ class ReadConfirmationQueryBuilder {
 	 * @return $this
 	 */
 	public function forUser( UserIdentity $user ): static {
-		$this->conditions['prc_user'] = $user->getId();
+		$actorId = $this->actorNormalization->findActorId(
+			$user, $this->loadBalancer->getConnection( DB_REPLICA )
+		);
+		// Users without an actor cannot have confirmations; -1 never matches
+		$this->conditions['prc_actor'] = $actorId ?? -1;
 		return $this;
 	}
 
@@ -112,7 +119,9 @@ class ReadConfirmationQueryBuilder {
 	 * @return SelectQueryBuilder
 	 */
 	private function getSelectAllQuery(): SelectQueryBuilder {
-		return $this->getQuery( [ 'prc_user', 'user_name', 'prc_rev', 'prc_wiki_id', 'prc_page', 'prc_read_at' ] );
+		return $this->getQuery( [
+			'prc_actor', 'actor_user', 'actor_name', 'prc_rev', 'prc_wiki_id', 'prc_page', 'prc_read_at'
+		] );
 	}
 
 	/**
@@ -123,10 +132,9 @@ class ReadConfirmationQueryBuilder {
 		$query = $this->loadBalancer->getConnection( DB_REPLICA )
 			->newSelectQueryBuilder()
 			->table( 'page_read_confirmations', 'prc' )
-			->table( 'user', 'u' )
 			->select( $fields )
 			->conds( $this->conditions )
-			->join( 'user', 'u', [ 'u.user_id = prc.prc_user' ] )
+			->join( 'actor', 'a', [ 'a.actor_id = prc.prc_actor' ] )
 			->caller( __METHOD__ );
 		if ( $this->orderBy ) {
 			$query->orderBy( $this->orderBy[0], $this->orderBy[1] );

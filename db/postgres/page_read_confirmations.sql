@@ -6,7 +6,10 @@ CREATE TABLE page_read_confirmations (
   prc_user INT NOT NULL,
   prc_rev INT NOT NULL,
   prc_wiki_id VARCHAR(255) NOT NULL,
+  prc_actor BIGINT DEFAULT 0 NOT NULL,
   prc_page INT NOT NULL,
   prc_read_at TIMESTAMPTZ DEFAULT NULL,
   PRIMARY KEY(prc_user, prc_rev, prc_wiki_id)
 );
+
+CREATE INDEX prc_actor ON page_read_confirmations (prc_actor, prc_rev, prc_wiki_id);

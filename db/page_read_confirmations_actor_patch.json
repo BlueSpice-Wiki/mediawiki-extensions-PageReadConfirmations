@@ -1,0 +1,122 @@
+{
+	"comment": "Add prc_actor column to page_read_confirmations",
+	"before": {
+		"name": "page_read_confirmations",
+		"columns": [
+			{
+				"name": "prc_user",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "prc_page",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "prc_rev",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "prc_read_at",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": false
+				}
+			},
+			{
+				"name": "prc_wiki_id",
+				"type": "string",
+				"options": {
+					"length": 255,
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [],
+		"pk": [
+			"prc_user",
+			"prc_rev",
+			"prc_wiki_id"
+		]
+	},
+	"after": {
+		"name": "page_read_confirmations",
+		"columns": [
+			{
+				"name": "prc_user",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "prc_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
+				"name": "prc_page",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "prc_rev",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "prc_read_at",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": false
+				}
+			},
+			{
+				"name": "prc_wiki_id",
+				"type": "string",
+				"options": {
+					"length": 255,
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "prc_actor",
+				"columns": [
+					"prc_actor",
+					"prc_rev",
+					"prc_wiki_id"
+				],
+				"unique": false
+			}
+		],
+		"pk": [
+			"prc_user",
+			"prc_rev",
+			"prc_wiki_id"
+		]
+	}
+}

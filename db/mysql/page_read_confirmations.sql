@@ -6,7 +6,9 @@ CREATE TABLE /*_*/page_read_confirmations (
   prc_user INT UNSIGNED NOT NULL,
   prc_rev INT UNSIGNED NOT NULL,
   prc_wiki_id VARCHAR(255) NOT NULL,
+  prc_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   prc_page INT UNSIGNED NOT NULL,
   prc_read_at BINARY(14) DEFAULT NULL,
+  INDEX prc_actor (prc_actor, prc_rev, prc_wiki_id),
   PRIMARY KEY(prc_user, prc_rev, prc_wiki_id)
 ) /*$wgDBTableOptions*/;

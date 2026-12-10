@@ -97,6 +97,9 @@
 		"MediaWiki\\Extension\\PageReadConfirmations\\": "src/",
 		"MediaWiki\\Extension\\PageReadConfirmations\\Tests\\": "tests/phpunit"
 	},
+	"AutoloadClasses": {
+		"PopulatePageReadConfirmationsActor": "maintenance/PopulatePageReadConfirmationsActor.php"
+	},
 	"ResourceModules": {
 		"ext.pageReadConfirmations.uto.mytasks.styles": {
 			"styles": [
